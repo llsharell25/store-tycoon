@@ -167,3 +167,790 @@ body {
 
 .scene-tip {
  text-align:center;
+ color:#8a91a4;
+ font-size:12px;
+ padding:10px;
+}
+
+.coin-pop {
+ position:absolute;
+ z-index:5;
+ color:#e2a500;
+ font-weight:900;
+ font-size:19px;
+ pointer-events:none;
+ animation:pop .9s forwards;
+}
+
+@keyframes pop {
+ 0% {opacity:0;transform:translateY(5px) scale(.8)}
+ 20% {opacity:1}
+ 100% {opacity:0;transform:translateY(-55px) scale(1.2)}
+}
+
+.customer {
+ animation:walk 3s ease-in-out infinite alternate;
+ transform-origin:center;
+}
+
+.customer2 {
+ animation:walk 3.5s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes walk {
+ from {transform:translateX(-4px)}
+ to {transform:translateX(7px)}
+}
+
+.panel {
+ background:white;
+ border-radius:18px;
+ padding:17px;
+ margin-bottom:15px;
+ box-shadow:0 3px 12px #202b4010;
+}
+
+.panel h3 {
+ margin:0 0 15px;
+ font-size:16px;
+}
+
+.item {
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:13px 0;
+ border-bottom:1px solid #edf0f5;
+}
+
+.item:last-child {
+ border:0;
+}
+
+.item-icon {
+ width:43px;
+ height:43px;
+ background:#f0efff;
+ border-radius:12px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:23px;
+ flex-shrink:0;
+}
+
+.item-info {
+ flex:1;
+ min-width:0;
+}
+
+.item-info b {
+ font-size:13px;
+}
+
+.item-info small {
+ display:block;
+ color:#939aab;
+ margin-top:5px;
+ font-size:11px;
+}
+
+.buy {
+ background:#6758db;
+ color:white;
+ border:0;
+ border-radius:10px;
+ padding:10px 11px;
+ font-size:11px;
+ font-weight:bold;
+ min-width:80px;
+}
+
+.buy:disabled {
+ background:#d9dce5;
+ color:#999;
+}
+
+.tabs {
+ position:fixed;
+ bottom:0;
+ left:50%;
+ transform:translateX(-50%);
+ width:100%;
+ max-width:480px;
+ height:73px;
+ background:white;
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ box-shadow:0 -4px 20px #202b4010;
+ padding-bottom:env(safe-area-inset-bottom);
+ z-index:10;
+}
+
+.tabs button {
+ border:0;
+ background:white;
+ color:#9ba1b1;
+ font-size:11px;
+ font-weight:bold;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+}
+
+.tabs button span {
+ font-size:22px;
+}
+
+.tabs button.active {
+ color:#6758db;
+}
+
+.toast {
+ position:fixed;
+ top:20px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#28334b;
+ color:white;
+ padding:12px 18px;
+ border-radius:20px;
+ font-size:13px;
+ opacity:0;
+ pointer-events:none;
+ transition:.25s;
+ z-index:20;
+}
+
+.toast.show {
+ opacity:1;
+}
+
+.progress {
+ background:#edf0f5;
+ height:8px;
+ border-radius:10px;
+ overflow:hidden;
+ margin-top:8px;
+}
+
+.progress div {
+ background:#8a78f5;
+ height:100%;
+}
+
+footer {
+ text-align:center;
+ color:#a0a6b5;
+ font-size:11px;
+ padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="header">
+
+<div class="header-top">
+<div class="logo">🏢 사장님 키우기</div>
+<div class="level" id="level">LV.1 사장님</div>
+</div>
+
+<div class="balance">
+내 보유 자금
+<h1 id="money">50,000원</h1>
+<div class="income" id="income">💰 초당 수익 30원</div>
+<div class="rank" id="rank">☕ 동네 카페 사장</div>
+</div>
+
+</header>
+
+<main class="content">
+
+<div class="stats">
+
+<div class="stat">
+<span>👨‍🍳</span>
+<small>직원</small>
+<b id="staff">0명</b>
+</div>
+
+<div class="stat">
+<span>🏪</span>
+<small>매장</small>
+<b id="stores">1개</b>
+</div>
+
+<div class="stat">
+<span>📢</span>
+<small>광고</small>
+<b id="ads">0레벨</b>
+</div>
+
+</div>
+
+<div class="scene-card">
+
+<div class="scene-title">
+<h3>☕ 나의 첫 번째 카페</h3>
+<span class="open-label">● 영업 중</span>
+</div>
+
+<div class="scene-wrap" id="sceneWrap">
+
+<button class="scene" onclick="serve(event)">
+
+<svg viewBox="0 0 360 245"
+xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop stop-color="#a9d9ff"/>
+<stop offset="1" stop-color="#e9f5ff"/>
+</linearGradient>
+
+<linearGradient id="shop" x1="0" y1="0" x2="1" y2="1">
+<stop stop-color="#fff4df"/>
+<stop offset="1" stop-color="#e8cba4"/>
+</linearGradient>
+</defs>
+
+<!-- 배경 -->
+
+<rect width="360" height="245" fill="url(#sky)"/>
+
+<circle cx="300" cy="38" r="21" fill="#ffe48a"/>
+
+<path d="M0 158 Q180 130 360 158 L360 245 L0 245"
+fill="#d9e7d4"/>
+
+<!-- 구름 -->
+
+<g fill="white" opacity=".8">
+<circle cx="45" cy="45" r="14"/>
+<circle cx="61" cy="39" r="18"/>
+<circle cx="80" cy="47" r="13"/>
+<circle cx="160" cy="30" r="12"/>
+<circle cx="176" cy="24" r="17"/>
+<circle cx="193" cy="31" r="12"/>
+</g>
+
+<!-- 건물 그림자 -->
+
+<ellipse cx="180" cy="210" rx="155" ry="13"
+fill="#8a9e8a" opacity=".3"/>
+
+<!-- 카페 본체 -->
+
+<rect x="55" y="87" width="250" height="125"
+rx="5" fill="url(#shop)" stroke="#b98e65" stroke-width="2"/>
+
+<!-- 지붕 -->
+
+<path d="M45 91 L180 39 L315 91 Z"
+fill="#6758d9"/>
+
+<path d="M58 88 L180 47 L302 88"
+fill="none" stroke="#a99cff" stroke-width="5"/>
+
+<!-- 간판 -->
+
+<rect x="116" y="71" width="128" height="35"
+rx="8" fill="#fff" stroke="#6758d9" stroke-width="2"/>
+
+<text x="180" y="94" text-anchor="middle"
+font-size="17" font-weight="bold" fill="#6758d9">
+MY CAFE
+</text>
+
+<!-- 차양 -->
+
+<path d="M65 111 L295 111 L285 138 L75 138 Z"
+fill="#f17b83"/>
+
+<path d="M65 111 L88 111 L88 138 L75 138 Z"
+fill="#fff"/>
+
+<path d="M111 111 L134 111 L134 138 L111 138 Z"
+fill="#fff"/>
+
+<path d="M157 111 L180 111 L180 138 L157 138 Z"
+fill="#fff"/>
+
+<path d="M203 111 L226 111 L226 138 L203 138 Z"
+fill="#fff"/>
+
+<path d="M249 111 L272 111 L272 138 L249 138 Z"
+fill="#fff"/>
+
+<!-- 창문 -->
+
+<rect x="78" y="148" width="73" height="51"
+rx="4" fill="#a8d9ed" stroke="#a17d5b" stroke-width="4"/>
+
+<path d="M114 149 V199 M79 174 H150"
+stroke="white" stroke-width="3"/>
+
+<!-- 문 -->
+
+<rect x="165" y="143" width="49" height="69"
+rx="5" fill="#a87c58"/>
+
+<rect x="171" y="150" width="37" height="58"
+fill="#bce4ed"/>
+
+<circle cx="202" cy="180" r="3" fill="#ffe48a"/>
+
+<!-- 오른쪽 창문 -->
+
+<rect x="230" y="148" width="55" height="51"
+rx="4" fill="#a8d9ed" stroke="#a17d5b" stroke-width="4"/>
+
+<path d="M257 149 V199"
+stroke="white" stroke-width="3"/>
+
+<!-- 식물 -->
+
+<rect x="28" y="190" width="25" height="20"
+rx="4" fill="#b66c4d"/>
+
+<circle cx="40" cy="183" r="12" fill="#5aa77a"/>
+<circle cx="29" cy="177" r="9" fill="#79bd86"/>
+<circle cx="49" cy="176" r="9" fill="#4f986a"/>
+
+<rect x="306" y="190" width="25" height="20"
+rx="4" fill="#b66c4d"/>
+
+<circle cx="318" cy="183" r="12" fill="#5aa77a"/>
+<circle cx="307" cy="177" r="9" fill="#79bd86"/>
+<circle cx="327" cy="176" r="9" fill="#4f986a"/>
+
+<!-- 손님 캐릭터 -->
+
+<g class="customer">
+<circle cx="108" cy="213" r="9" fill="#f2c5a0"/>
+<path d="M98 224 Q108 215 118 224 L120 240 L96 240 Z"
+fill="#ff9e68"/>
+<path d="M99 208 Q107 195 117 208"
+fill="#60463d"/>
+</g>
+
+<g class="customer customer2">
+<circle cx="250" cy="214" r="9" fill="#e6b995"/>
+<path d="M240 225 Q250 216 260 225 L262 240 L238 240 Z"
+fill="#758fe7"/>
+<path d="M241 208 Q250 197 259 208"
+fill="#443a39"/>
+</g>
+
+<!-- 바닥 -->
+
+<path d="M0 237 H360" stroke="#a3b8a0" stroke-width="5"/>
+
+</svg>
+
+</button>
+
+</div>
+
+<div class="scene-tip">
+🏪 카페를 터치하면 손님을 응대하고 돈을 벌어요!
+</div>
+
+</div>
+
+<div id="homePanel" class="panel">
+<h3>📋 오늘의 영업 현황</h3>
+<div id="homeInfo"></div>
+</div>
+
+<div id="staffPanel" class="panel" style="display:none">
+<h3>👨‍🍳 직원 고용</h3>
+<p style="color:#9299a8;font-size:12px">
+직원이 많아질수록 자동 수익이 증가합니다.
+</p>
+<div id="staffList"></div>
+</div>
+
+<div id="upgradePanel" class="panel" style="display:none">
+<h3>✨ 매장 업그레이드</h3>
+<div id="upgradeList"></div>
+</div>
+
+<div id="expansionPanel" class="panel" style="display:none">
+<h3>🏬 사업 확장</h3>
+<div id="expansionList"></div>
+</div>
+
+<div id="statusPanel" class="panel" style="display:none">
+<h3>🏆 기업 현황 및 업적</h3>
+<div id="statusList"></div>
+<div id="achievementList"></div>
+</div>
+
+<footer>
+사장님 키우기 2D v2.0<br>
+나만의 기업을 만들어 보세요!
+</footer>
+
+</main>
+
+<nav class="tabs">
+
+<button class="active" onclick="tab('home',this)">
+<span>🏠</span>홈
+</button>
+
+<button onclick="tab('staff',this)">
+<span>👨‍🍳</span>직원
+</button>
+
+<button onclick="tab('upgrade',this)">
+<span>✨</span>성장
+</button>
+
+<button onclick="tab('expansion',this)">
+<span>🏬</span>확장
+</button>
+
+<button onclick="tab('status',this)">
+<span>🏆</span>기록
+</button>
+
+</nav>
+
+<div class="toast" id="toast"></div>
+
+</div>
+
+<script>
+
+const KEY="storeTycoon2D";
+
+const DEFAULT={
+ money:50000,
+ total:0,
+ staff:0,
+ stores:1,
+ shopLevel:1,
+ menuLevel:0,
+ ads:0,
+ franchises:0,
+ lastSeen:Date.now()
+};
+
+let d;
+
+try{
+ const old=JSON.parse(localStorage.getItem(KEY));
+ d={...DEFAULT,...(old||{})};
+}catch(e){
+ d={...DEFAULT};
+}
+
+function fmt(n){
+ return Math.floor(n).toLocaleString("ko-KR")+"원";
+}
+
+function cost(base,count,rate){
+ return Math.floor(base*Math.pow(rate,count));
+}
+
+function income(){
+ return d.shopLevel*30+
+ d.staff*120+
+ d.menuLevel*250+
+ d.ads*80+
+ (d.stores-1)*1000+
+ d.franchises*5000;
+}
+
+function clickPower(){
+ return 500+d.shopLevel*100+d.menuLevel*150;
+}
+
+function toast(msg){
+ let el=document.getElementById("toast");
+ el.innerText=msg;
+ el.classList.add("show");
+
+ setTimeout(()=>{
+  el.classList.remove("show");
+ },1600);
+}
+
+function popup(msg,event){
+ let box=document.getElementById("sceneWrap");
+ let pop=document.createElement("div");
+
+ pop.className="coin-pop";
+ pop.innerText=msg;
+
+ let rect=box.getBoundingClientRect();
+
+ pop.style.left=(event && event.clientX ?
+ event.clientX-rect.left : rect.width/2)+"px";
+
+ pop.style.top=(event && event.clientY ?
+ event.clientY-rect.top : rect.height/2)+"px";
+
+ box.appendChild(pop);
+
+ setTimeout(()=>pop.remove(),950);
+}
+
+function serve(event){
+ let gain=clickPower();
+
+ d.money+=gain;
+ d.total+=gain;
+
+ popup("+"+fmt(gain),event);
+
+ render();
+}
+
+function spend(price,callback){
+ if(d.money<price){
+ toast("돈이 부족합니다!");
+ return;
+ }
+
+ d.money-=price;
+ callback();
+
+ render();
+ save();
+ toast("구매 완료!");
+}
+
+function hire(){
+ spend(cost(5000,d.staff,1.35),()=>d.staff++);
+}
+
+function upgradeShop(){
+ spend(cost(12000,d.shopLevel-1,1.55),
+ ()=>d.shopLevel++);
+}
+
+function developMenu(){
+ spend(cost(8000,d.menuLevel,1.5),
+ ()=>d.menuLevel++);
+}
+
+function advertise(){
+ spend(cost(15000,d.ads,1.55),
+ ()=>d.ads++);
+}
+
+function openStore(){
+ spend(cost(250000,d.stores-1,1.85),
+ ()=>d.stores++);
+}
+
+function franchise(){
+ if(d.stores<3){
+  toast("매장이 3개 필요합니다!");
+  return;
+ }
+
+ spend(cost(3000000,d.franchises,2.5),
+ ()=>d.franchises++);
+}
+
+function tab(name,btn){
+
+ const ids=[
+ "home","staff","upgrade","expansion","status"
+ ];
+
+ ids.forEach(id=>{
+  document.getElementById(id+"Panel").style.display=
+  id===name?"block":"none";
+ });
+
+ document.querySelectorAll(".tabs button").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ btn.classList.add("active");
+}
+
+function item(icon,title,desc,price,action){
+
+ return `
+ <div class="item">
+
+ <div class="item-icon">${icon}</div>
+
+ <div class="item-info">
+ <b>${title}</b>
+ <small>${desc}</small>
+ <small>가격: ${fmt(price)}</small>
+ </div>
+
+ <button class="buy"
+ onclick="${action}"
+ ${d.money<price?"disabled":""}>
+ 구매
+ </button>
+
+ </div>`;
+}
+
+function render(){
+
+ document.getElementById("money").innerText=fmt(d.money);
+
+ document.getElementById("income").innerText=
+ "💰 초당 수익 "+fmt(income());
+
+ document.getElementById("staff").innerText=d.staff+"명";
+ document.getElementById("stores").innerText=d.stores+"개";
+ document.getElementById("ads").innerText=d.ads+"레벨";
+
+ let rank="☕ 동네 카페 사장";
+ let level=1;
+
+ if(d.total>=1000000000000){
+  rank="👑 전설의 재벌";level=6;
+ }else if(d.total>=10000000000){
+  rank="💎 대기업 회장";level=5;
+ }else if(d.total>=100000000){
+  rank="🏢 중견기업 대표";level=4;
+ }else if(d.total>=10000000){
+  rank="🏬 프랜차이즈 대표";level=3;
+ }else if(d.total>=1000000){
+  rank="☕ 인기 카페 사장";level=2;
+ }
+
+ document.getElementById("rank").innerText=rank;
+ document.getElementById("level").innerText=
+ "LV."+level+" 사장님";
+
+ document.getElementById("homeInfo").innerHTML=`
+ <p>🏪 운영 매장: ${d.stores}개</p>
+ <p>👨‍🍳 직원: ${d.staff}명</p>
+ <p>📈 누적 매출: ${fmt(d.total)}</p>
+ <p>💰 초당 수익: ${fmt(income())}</p>
+ <div class="progress">
+ <div style="width:${Math.min(100,d.total/10000000*100)}%"></div>
+ </div>
+ `;
+
+ document.getElementById("staffList").innerHTML=
+ item("👨‍🍳","직원 고용","초당 수익 +120원",
+ cost(5000,d.staff,1.35),"hire()");
+
+ document.getElementById("upgradeList").innerHTML=
+ item("🏪","매장 리모델링","매장 레벨 상승",
+ cost(12000,d.shopLevel-1,1.55),"upgradeShop()")+
+
+ item("🍰","신메뉴 개발","초당 수익 +250원",
+ cost(8000,d.menuLevel,1.5),"developMenu()")+
+
+ item("📢","광고 캠페인","초당 수익 +80원",
+ cost(15000,d.ads,1.55),"advertise()");
+
+ document.getElementById("expansionList").innerHTML=
+ item("🏬","신규 매장 오픈","매장 +1 / 초당 +1,000원",
+ cost(250000,d.stores-1,1.85),"openStore()")+
+
+ item("🏢","프랜차이즈 계약","초당 수익 +5,000원",
+ cost(3000000,d.franchises,2.5),"franchise()")+
+
+ `<p style="font-size:12px;color:#9299a8">
+ 프랜차이즈는 매장 3개부터 이용할 수 있습니다.
+ </p>`;
+
+ document.getElementById("statusList").innerHTML=`
+ <p>💰 보유 자금: ${fmt(d.money)}</p>
+ <p>📈 누적 매출: ${fmt(d.total)}</p>
+ <p>🏪 매장 수: ${d.stores}개</p>
+ <p>👨‍🍳 직원 수: ${d.staff}명</p>
+ <p>🏢 프랜차이즈: ${d.franchises}개</p>
+ <p>💵 초당 수익: ${fmt(income())}</p>
+ `;
+
+ let achievements=[
+ ["첫 매출",d.total>=1],
+ ["첫 직원",d.staff>=1],
+ ["매장 업그레이드",d.shopLevel>=2],
+ ["백만장자",d.total>=1000000],
+ ["첫 신규 매장",d.stores>=2],
+ ["첫 프랜차이즈",d.franchises>=1],
+ ["억만장자",d.total>=100000000],
+ ["전설의 재벌",d.total>=1000000000000]
+ ];
+
+ document.getElementById("achievementList").innerHTML=
+ "<h3 style='margin-top:25px'>🏆 도전 과제</h3>"+
+ achievements.map(a=>`
+ <div class="item">
+ <b>${a[0]}</b>
+ <b>${a[1]?"🏆":"🔒"}</b>
+ </div>
+ `).join("");
+
+}
+
+function save(){
+ d.lastSeen=Date.now();
+
+ try{
+  localStorage.setItem(KEY,JSON.stringify(d));
+ }catch(e){
+  toast("저장에 실패했습니다.");
+ }
+}
+
+function reset(){
+ if(confirm("정말 게임을 초기화할까요?")){
+  localStorage.removeItem(KEY);
+  location.reload();
+ }
+}
+
+// 오프라인 보상
+
+let elapsed=Math.max(
+ 0,(Date.now()-(d.lastSeen||Date.now()))/1000
+);
+
+let bonus=Math.floor(Math.min(elapsed,28800)*income());
+
+if(bonus>0){
+ d.money+=bonus;
+ d.total+=bonus;
+
+ setTimeout(()=>{
+  alert("🌙 방치 보상 "+fmt(bonus)+" 획득!");
+ },500);
+}
+
+d.lastSeen=Date.now();
+
+render();
+
+setInterval(()=>{
+ let gain=income();
+
+ d.money+=gain;
+ d.total+=gain;
+
+ render();
+},1000);
+
+setInterval(save,5000);
+
+window.addEventListener("pagehide",save);
+
+</script>
+
+</body>
+</html>
